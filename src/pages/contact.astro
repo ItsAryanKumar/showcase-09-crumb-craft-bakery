@@ -1,0 +1,64 @@
+---
+import Layout from '@/layouts/Layout.astro'
+---
+<Layout title="Contact — Crumb & Craft Bakery" description="Contact Crumb & Craft Bakery in Borough, London." keywords="bakery, artisan bakery, sourdough, Borough, London">
+
+<style>
+  .cc-hero { padding: 7rem 1rem 3rem; text-align: center; }
+  .cc-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
+  .cc-hero p { margin: 1rem auto 0; max-width: 44rem; color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.6; }
+  .cc-wrap { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem 5rem; }
+  .cc-grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 640px) { .cc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .cc-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  .cc-card { border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; background: var(--card); }
+  .cc-card img { width: 100%; height: 13rem; object-fit: cover; display: block; }
+  .cc-card-body { padding: 1.25rem; }
+  .cc-card-body h3 { font-size: 1.15rem; font-weight: 700; }
+  .cc-price { color: var(--primary); font-weight: 700; }
+  .cc-card-body p { color: var(--muted-foreground); font-size: .95rem; line-height: 1.55; margin-top: .4rem; }
+  .cc-btn { display: inline-block; background: var(--primary); color: var(--primary-foreground); border-radius: .6rem; padding: .7rem 1.4rem; font-weight: 600; cursor: pointer; border: none; font-size: .95rem; text-decoration: none; }
+  .cc-btn:hover { opacity: .9; }
+  .cc-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .cc-filter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.5rem 0 .5rem; }
+  .cc-filter button { border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: .55rem 1.1rem; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .cc-filter button.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  .cc-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  .cc-table td { padding: .8rem .5rem; border-bottom: 1px solid var(--border); }
+  .cc-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .cc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 44rem; margin: 0 auto; }
+  @media (max-width: 640px) { .cc-form { grid-template-columns: 1fr; } }
+  .cc-form label { display: block; font-size: .9rem; font-weight: 600; text-align: left; }
+  .cc-form input, .cc-form select, .cc-form textarea { width: 100%; margin-top: .35rem; border: 1px solid var(--border); border-radius: .6rem; padding: .7rem .8rem; font-size: .95rem; background: var(--background); color: var(--foreground); }
+  .cc-form .full { grid-column: 1 / -1; }
+  .cc-success { display: none; max-width: 44rem; margin: 0 auto; border: 1px solid #86efac; background: #f0fdf4; color: #14532d; border-radius: 1rem; padding: 1.75rem; text-align: center; }
+  .dark .cc-success { background: #052e16; color: #bbf7d0; border-color: #166534; }
+  .cc-success.show { display: block; }
+  .cc-success h3 { font-size: 1.3rem; font-weight: 700; }
+  .cc-success p { margin-top: .5rem; }
+  .cc-article { border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; background: var(--card); }
+  .cc-article h2 { font-size: 1.5rem; font-weight: 700; }
+  .cc-article h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.25rem; }
+  .cc-article p { color: var(--muted-foreground); line-height: 1.65; margin-top: .75rem; }
+  .cc-article img { width: 100%; height: 18rem; object-fit: cover; border-radius: .75rem; margin-top: 1rem; }
+</style>
+<section class="cc-hero"><h1>Get in touch</h1><p>Cake enquiry, wholesale, bread subscription or baking class — tell us what you need and we'll reply within one working day.</p></section>
+<div class="cc-wrap"><div class="cc-grid" style="margin-bottom:2.5rem"><div class="cc-card"><div class="cc-card-body"><h3>Visit us</h3><p>7 Flour Lane, Borough, London SE1 1TL<br />Tue–Fri 7:00–16:00 · Sat 8:00–16:00 · Sun 8:00–14:00 · Mon closed (baking day)</p></div></div><div class="cc-card"><div class="cc-card-body"><h3>Call us</h3><p>+44 20 7946 0770<br />Wholesale enquiries welcome.</p></div></div><div class="cc-card"><div class="cc-card-body"><h3>Email us</h3><p>hello@crumbandcraft.co.uk<br />We reply within one working day.</p></div></div></div><div class="cc-form-box"><form class="cc-form" novalidate><label>Your name<input type="text" name="name" required placeholder="Jane Smith" /></label><label>Email<input type="email" name="email" required placeholder="jane@example.com" /></label><label>Phone<input type="tel" name="phone" placeholder="07700 900123" /></label><label>What is it about?<select name="enquiry" required><option>Celebration cake</option><option>Bread subscription</option><option>Wholesale for my café</option><option>Baking class</option><option>Something else</option></select></label><label>Date needed (if any)<input type="date" name="date" /></label><label class="full">Your message<textarea name="message" rows="4" placeholder="Flavours, servings, dietary needs — tell us everything."></textarea></label><div class="full"><button type="submit" class="cc-btn" style="width:100%">Send my enquiry</button></div></form><div class="cc-success"><h3>Thank you, <span class="guest-name">friend</span> — enquiry received!</h3><p>We'll reply within one working day — cake tastings are booked within the week.</p><p>Your reference number is <strong class="ref-code"></strong>.</p></div></div></div>
+<script>
+  document.querySelectorAll('.cc-form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var box = form.closest('.cc-form-box');
+      var success = box ? box.querySelector('.cc-success') : null;
+      var refEl = success ? success.querySelector('.ref-code') : null;
+      if (refEl) refEl.textContent = 'CC-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+      var nameInput = form.querySelector('[name="name"]');
+      var nameEl = success ? success.querySelector('.guest-name') : null;
+      if (nameEl && nameInput && nameInput.value) nameEl.textContent = nameInput.value.split(' ')[0];
+      form.style.display = 'none';
+      if (success) { success.classList.add('show'); success.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+  });
+</script>
+
+</Layout>

@@ -1,0 +1,119 @@
+---
+import Layout from '@/layouts/Layout.astro'
+---
+<Layout title="Menu — Order Ahead" description="Today's menu at Crumb & Craft Bakery. Order ahead for collection." keywords="bakery, artisan bakery, sourdough, Borough, London">
+
+<style>
+  .cc-hero { padding: 7rem 1rem 3rem; text-align: center; }
+  .cc-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
+  .cc-hero p { margin: 1rem auto 0; max-width: 44rem; color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.6; }
+  .cc-wrap { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem 5rem; }
+  .cc-grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 640px) { .cc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .cc-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  .cc-card { border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; background: var(--card); }
+  .cc-card img { width: 100%; height: 13rem; object-fit: cover; display: block; }
+  .cc-card-body { padding: 1.25rem; }
+  .cc-card-body h3 { font-size: 1.15rem; font-weight: 700; }
+  .cc-price { color: var(--primary); font-weight: 700; }
+  .cc-card-body p { color: var(--muted-foreground); font-size: .95rem; line-height: 1.55; margin-top: .4rem; }
+  .cc-btn { display: inline-block; background: var(--primary); color: var(--primary-foreground); border-radius: .6rem; padding: .7rem 1.4rem; font-weight: 600; cursor: pointer; border: none; font-size: .95rem; text-decoration: none; }
+  .cc-btn:hover { opacity: .9; }
+  .cc-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .cc-filter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.5rem 0 .5rem; }
+  .cc-filter button { border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: .55rem 1.1rem; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .cc-filter button.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  .cc-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  .cc-table td { padding: .8rem .5rem; border-bottom: 1px solid var(--border); }
+  .cc-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .cc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 44rem; margin: 0 auto; }
+  @media (max-width: 640px) { .cc-form { grid-template-columns: 1fr; } }
+  .cc-form label { display: block; font-size: .9rem; font-weight: 600; text-align: left; }
+  .cc-form input, .cc-form select, .cc-form textarea { width: 100%; margin-top: .35rem; border: 1px solid var(--border); border-radius: .6rem; padding: .7rem .8rem; font-size: .95rem; background: var(--background); color: var(--foreground); }
+  .cc-form .full { grid-column: 1 / -1; }
+  .cc-success { display: none; max-width: 44rem; margin: 0 auto; border: 1px solid #86efac; background: #f0fdf4; color: #14532d; border-radius: 1rem; padding: 1.75rem; text-align: center; }
+  .dark .cc-success { background: #052e16; color: #bbf7d0; border-color: #166534; }
+  .cc-success.show { display: block; }
+  .cc-success h3 { font-size: 1.3rem; font-weight: 700; }
+  .cc-success p { margin-top: .5rem; }
+  .cc-article { border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; background: var(--card); }
+  .cc-article h2 { font-size: 1.5rem; font-weight: 700; }
+  .cc-article h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.25rem; }
+  .cc-article p { color: var(--muted-foreground); line-height: 1.65; margin-top: .75rem; }
+  .cc-article img { width: 100%; height: 18rem; object-fit: cover; border-radius: .75rem; margin-top: 1rem; }
+</style>
+<section class="cc-hero"><h1>Today's menu — order ahead for collection</h1><p>Everything is mixed, shaped and baked in our Borough bakery each morning. When the day's bake sells out, it sells out — ordering ahead guarantees your loaf.</p></section>
+<div class="cc-wrap"><div class="cc-filter"><button type="button" data-filter-btn="all">Everything</button><button type="button" data-filter-btn="breads">Breads</button><button type="button" data-filter-btn="pastries">Pastries</button><button type="button" data-filter-btn="cakes">Cakes</button></div><p id="filter-count" style="text-align:center;color:var(--muted-foreground)"></p><p id="filter-empty" style="display:none;text-align:center;padding:2rem 0;color:var(--muted-foreground)">No matches — try another category.</p><div class="cc-grid cc-grid-3"><article class="cc-card" data-filter-card data-cat="breads"><img src="/images/bakery/sourdough.jpg" alt="Borough Sourdough" loading="lazy" /><div class="cc-card-body"><h3>Borough Sourdough</h3><p>Our signature loaf: stone-milled organic flour, 48-hour ferment, blistered crust and a soft, open crumb. Baked at 6am daily — £6.50.</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:.75rem"><span class="cc-price">£6.50</span><button type="button" data-add="p0" class="cc-btn">Add to order</button></div></div></article><article class="cc-card" data-filter-card data-cat="pastries"><img src="/images/bakery/croissant.jpg" alt="Butter Croissant" loading="lazy" /><div class="cc-card-body"><h3>Butter Croissant</h3><p>Three days of lamination, French cultured butter, 27 layers. Shattering outside, honeycomb inside — £3.80.</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:.75rem"><span class="cc-price">£3.80</span><button type="button" data-add="p1" class="cc-btn">Add to order</button></div></div></article><article class="cc-card" data-filter-card data-cat="cakes"><img src="/images/bakery/choc-cake.jpg" alt="Dark Chocolate Cake" loading="lazy" /><div class="cc-card-body"><h3>Dark Chocolate Cake</h3><p>Three layers of Valrhona chocolate sponge, salted caramel and ganache. Serves 10 — order 48 hours ahead — £38.</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:.75rem"><span class="cc-price">£38</span><button type="button" data-add="p2" class="cc-btn">Add to order</button></div></div></article><article class="cc-card" data-filter-card data-cat="pastries"><img src="/images/bakery/cookies.jpg" alt="Brown Butter Cookies" loading="lazy" /><div class="cc-card-body"><h3>Brown Butter Cookies</h3><p>Baked every hour through the morning: brown butter, dark chocolate chunks, flaky salt. Box of 4 — £9.50.</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:.75rem"><span class="cc-price">£9.50</span><button type="button" data-add="p3" class="cc-btn">Add to order</button></div></div></article><article class="cc-card" data-filter-card data-cat="pastries"><img src="/images/bakery/cinnamon-bun.jpg" alt="Cinnamon Bun" loading="lazy" /><div class="cc-card-body"><h3>Cinnamon Bun</h3><p>Brioche swirled with Vietnamese cinnamon and brown sugar, finished with cream-cheese glaze. Saturday favourite — £4.20.</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:.75rem"><span class="cc-price">£4.20</span><button type="button" data-add="p4" class="cc-btn">Add to order</button></div></div></article><article class="cc-card" data-filter-card data-cat="cakes"><img src="/images/bakery/celebration.jpg" alt="Celebration Cakes" loading="lazy" /><div class="cc-card-body"><h3>Celebration Cakes</h3><p>Wedding and birthday cakes designed with you — flavours from lemon-elderflower to pistachio-rose. From £85.</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:.75rem"><span class="cc-price">from £85</span><button type="button" data-add="p5" class="cc-btn">Add to order</button></div></div></article><article class="cc-card" data-filter-card data-cat="breads"><img src="/images/bakery/seeded.jpg" alt="Seeded Wholemeal" loading="lazy" /><div class="cc-card-body"><h3>Seeded Wholemeal</h3><p>Wholemeal sourdough packed with toasted sunflower, pumpkin and linseed. Our best-selling everyday loaf — £5.90.</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:.75rem"><span class="cc-price">£5.90</span><button type="button" data-add="p6" class="cc-btn">Add to order</button></div></div></article><article class="cc-card" data-filter-card data-cat="cakes"><img src="/images/bakery/fruit-tart.jpg" alt="Seasonal Fruit Tart" loading="lazy" /><div class="cc-card-body"><h3>Seasonal Fruit Tart</h3><p>Crisp sablé shell, vanilla crème pâtissière and whatever is best at the market that week. Serves 8 — £28.</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:.75rem"><span class="cc-price">£28</span><button type="button" data-add="p7" class="cc-btn">Add to order</button></div></div></article></div><div id="cart-panel" style="max-width:44rem;margin:3rem auto 0"><div class="cc-card"><div class="cc-card-body"><h3>Your order (<span id="cart-count">0</span> items)</h3><p id="cart-empty" style="padding:1rem 0">Your basket is empty — add something delicious above.</p><ul id="cart-items" style="list-style:none;padding:0"></ul><div style="display:flex;justify-content:space-between;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)"><span style="font-weight:700">Total</span><span id="cart-total" style="font-weight:800;font-size:1.15rem">£0.00</span></div><button id="checkout-btn" type="button" class="cc-btn" style="width:100%;margin-top:1rem">Place order for collection</button><p style="font-size:.8rem;text-align:center;margin-top:.75rem">Pay in store on collection. Order by 4pm for next-day collection.</p><div id="cart-success" class="cc-success" style="margin-top:1rem"><h3>Order placed — see you at the counter!</h3><p>Your reference is <strong class="ref-code"></strong>. We'll have it ready at your chosen collection time.</p></div></div></div></div></div>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('[data-filter-btn]');
+    var cards = document.querySelectorAll('[data-filter-card]');
+    var count = document.getElementById('filter-count');
+    var empty = document.getElementById('filter-empty');
+    function apply(filter) {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var show = filter === 'all' || card.getAttribute('data-cat') === filter;
+        card.style.display = show ? '' : 'none';
+        if (show) shown += 1;
+      });
+      if (count) count.textContent = shown + (shown === 1 ? ' item' : ' items');
+      if (empty) empty.style.display = shown > 0 ? 'none' : 'block';
+      buttons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter-btn') === filter); });
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-filter-btn')); }); });
+    apply('all');
+  })();
+</script>
+
+<script>
+  (function () {
+    var products = [{"id": "p0", "name": "Borough Sourdough", "price": 6.5, "cat": "breads"}, {"id": "p1", "name": "Butter Croissant", "price": 3.8, "cat": "pastries"}, {"id": "p2", "name": "Dark Chocolate Cake", "price": 38.0, "cat": "cakes"}, {"id": "p3", "name": "Brown Butter Cookies", "price": 9.5, "cat": "pastries"}, {"id": "p4", "name": "Cinnamon Bun", "price": 4.2, "cat": "pastries"}, {"id": "p5", "name": "Celebration Cakes", "price": 85.0, "cat": "cakes"}, {"id": "p6", "name": "Seeded Wholemeal", "price": 5.9, "cat": "breads"}, {"id": "p7", "name": "Seasonal Fruit Tart", "price": 28.0, "cat": "cakes"}];
+    var cart = {};
+    var countEl = document.getElementById('cart-count');
+    var itemsEl = document.getElementById('cart-items');
+    var totalEl = document.getElementById('cart-total');
+    var emptyEl = document.getElementById('cart-empty');
+    var checkoutBtn = document.getElementById('checkout-btn');
+    var cartSuccess = document.getElementById('cart-success');
+    function money(n) { return '£' + n.toFixed(2); }
+    function render() {
+      var total = 0, count = 0, html = '';
+      Object.keys(cart).forEach(function (id) {
+        var p = products.find(function (x) { return x.id === id; });
+        var qty = cart[id];
+        if (!p || qty <= 0) return;
+        count += qty; total += p.price * qty;
+        html += '<li style="display:flex;justify-content:space-between;gap:.5rem;padding:.6rem 0;border-bottom:1px solid var(--border)">'
+          + '<span style="font-weight:600">' + p.name + ' × ' + qty + '</span>'
+          + '<span><span>' + money(p.price * qty) + '</span> '
+          + '<button type="button" data-remove="' + id + '" style="margin-left:.5rem;font-size:.8rem;padding:.25rem .6rem;border:1px solid var(--border);border-radius:.5rem;cursor:pointer">Remove</button></span></li>';
+      });
+      if (countEl) countEl.textContent = count;
+      if (itemsEl) itemsEl.innerHTML = html;
+      if (totalEl) totalEl.textContent = money(total);
+      if (emptyEl) emptyEl.style.display = count > 0 ? 'none' : 'block';
+      if (checkoutBtn) { checkoutBtn.disabled = count === 0; }
+      itemsEl.querySelectorAll('[data-remove]').forEach(function (btn) {
+        btn.addEventListener('click', function () { delete cart[btn.getAttribute('data-remove')]; render(); });
+      });
+    }
+    document.querySelectorAll('[data-add]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-add');
+        cart[id] = (cart[id] || 0) + 1;
+        render();
+      });
+    });
+    if (checkoutBtn) checkoutBtn.addEventListener('click', function () {
+      var ref = 'CC-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+      var refEl = cartSuccess ? cartSuccess.querySelector('.ref-code') : null;
+      if (refEl) refEl.textContent = ref;
+      cart = {}; render();
+      if (cartSuccess) { cartSuccess.classList.add('show'); cartSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+    render();
+  })();
+</script>
+
+</Layout>

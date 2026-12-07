@@ -1,0 +1,47 @@
+---
+import Layout from '@/layouts/Layout.astro'
+---
+<Layout title="Pricing — Boxes & Subscriptions" description="Bakery boxes, bread subscriptions and celebration cakes at Crumb & Craft." keywords="bakery, artisan bakery, sourdough, Borough, London">
+
+<style>
+  .cc-hero { padding: 7rem 1rem 3rem; text-align: center; }
+  .cc-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
+  .cc-hero p { margin: 1rem auto 0; max-width: 44rem; color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.6; }
+  .cc-wrap { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem 5rem; }
+  .cc-grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 640px) { .cc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .cc-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  .cc-card { border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; background: var(--card); }
+  .cc-card img { width: 100%; height: 13rem; object-fit: cover; display: block; }
+  .cc-card-body { padding: 1.25rem; }
+  .cc-card-body h3 { font-size: 1.15rem; font-weight: 700; }
+  .cc-price { color: var(--primary); font-weight: 700; }
+  .cc-card-body p { color: var(--muted-foreground); font-size: .95rem; line-height: 1.55; margin-top: .4rem; }
+  .cc-btn { display: inline-block; background: var(--primary); color: var(--primary-foreground); border-radius: .6rem; padding: .7rem 1.4rem; font-weight: 600; cursor: pointer; border: none; font-size: .95rem; text-decoration: none; }
+  .cc-btn:hover { opacity: .9; }
+  .cc-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .cc-filter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.5rem 0 .5rem; }
+  .cc-filter button { border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: .55rem 1.1rem; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .cc-filter button.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  .cc-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  .cc-table td { padding: .8rem .5rem; border-bottom: 1px solid var(--border); }
+  .cc-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .cc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 44rem; margin: 0 auto; }
+  @media (max-width: 640px) { .cc-form { grid-template-columns: 1fr; } }
+  .cc-form label { display: block; font-size: .9rem; font-weight: 600; text-align: left; }
+  .cc-form input, .cc-form select, .cc-form textarea { width: 100%; margin-top: .35rem; border: 1px solid var(--border); border-radius: .6rem; padding: .7rem .8rem; font-size: .95rem; background: var(--background); color: var(--foreground); }
+  .cc-form .full { grid-column: 1 / -1; }
+  .cc-success { display: none; max-width: 44rem; margin: 0 auto; border: 1px solid #86efac; background: #f0fdf4; color: #14532d; border-radius: 1rem; padding: 1.75rem; text-align: center; }
+  .dark .cc-success { background: #052e16; color: #bbf7d0; border-color: #166534; }
+  .cc-success.show { display: block; }
+  .cc-success h3 { font-size: 1.3rem; font-weight: 700; }
+  .cc-success p { margin-top: .5rem; }
+  .cc-article { border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; background: var(--card); }
+  .cc-article h2 { font-size: 1.5rem; font-weight: 700; }
+  .cc-article h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.25rem; }
+  .cc-article p { color: var(--muted-foreground); line-height: 1.65; margin-top: .75rem; }
+  .cc-article img { width: 100%; height: 18rem; object-fit: cover; border-radius: .75rem; margin-top: 1rem; }
+</style>
+<section class="cc-hero"><h1>Boxes, subscriptions & celebration cakes</h1><p>Honest prices, agreed up front. Everything baked fresh each morning — no preservatives, ever.</p></section>
+<div class="cc-wrap"><div class="cc-grid cc-grid-3"><article class="cc-card"><div class="cc-card-body"><h3>Bread Box</h3><p>Two loaves a week, every week</p><p style="margin-top:.75rem"><span class="cc-price" style="font-size:1.9rem">£11</span> per week</p><ul style="margin-top:.75rem;padding-left:1.25rem;line-height:1.9"><li>Any two loaves of your choice</li><li>Reserve online, collect in store</li><li>Pause or skip any week</li><li>10% off pastries on collection day</li><li>First box half price</li></ul><p style="margin-top:1rem"><a href="/contact" class="cc-btn">Start a subscription</a></p></div></article><article class="cc-card"><div class="cc-card-body"><h3>Bakery Box</h3><p>The full counter, delivered to your door</p><p style="margin-top:.75rem"><span class="cc-price" style="font-size:1.9rem">£24</span> per box</p><ul style="margin-top:.75rem;padding-left:1.25rem;line-height:1.9"><li>One sourdough + one seeded loaf</li><li>Four pastries of the day</li><li>Box of brown butter cookies</li><li>Free delivery within 3 miles</li><li>Order by 4pm for next day</li></ul><p style="margin-top:1rem"><a href="/contact" class="cc-btn">Order a Bakery Box</a></p></div></article><article class="cc-card"><div class="cc-card-body"><h3>Celebration</h3><p>Cakes for weddings & big birthdays</p><p style="margin-top:.75rem"><span class="cc-price" style="font-size:1.9rem">£85</span> from</p><ul style="margin-top:.75rem;padding-left:1.25rem;line-height:1.9"><li>Design consultation & tasting</li><li>Flavours made to order</li><li>Delivery & setup included</li><li>Dietary options: GF & vegan</li><li>Book 2 weeks ahead</li></ul><p style="margin-top:1rem"><a href="/contact" class="cc-btn">Design my cake</a></p></div></article></div><h2 style="font-size:1.6rem;font-weight:700;margin-top:3rem;text-align:center">Full price list</h2><table class="cc-table" style="margin-top:1rem"><tbody><tr><td>Borough Sourdough 800g</td><td>£6.50</td></tr><tr><td>Seeded Wholemeal 800g</td><td>£5.90</td></tr><tr><td>Baguette</td><td>£3.20</td></tr><tr><td>Butter Croissant</td><td>£3.80</td></tr><tr><td>Almond Croissant</td><td>£4.50</td></tr><tr><td>Cinnamon Bun</td><td>£4.20</td></tr><tr><td>Brown Butter Cookies (box of 4)</td><td>£9.50</td></tr><tr><td>Dark Chocolate Cake (serves 10)</td><td>£38</td></tr><tr><td>Seasonal Fruit Tart (serves 8)</td><td>£28</td></tr><tr><td>Celebration Cake</td><td>from £85</td></tr><tr><td>Sausage Roll</td><td>£4.80</td></tr><tr><td>Weekly Bread Subscription (2 loaves)</td><td>£11/week</td></tr></tbody></table><p style="text-align:center;margin-top:2rem;color:var(--muted-foreground)">Our promise: everything baked fresh each morning, stone-milled flour, no preservatives ever — and if a loaf isn't right, bring it back and we'll replace it, no questions asked.</p></div>
+</Layout>

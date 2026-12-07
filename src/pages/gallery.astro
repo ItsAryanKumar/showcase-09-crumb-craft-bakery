@@ -1,0 +1,47 @@
+---
+import Layout from '@/layouts/Layout.astro'
+---
+<Layout title="Gallery — Crumb & Craft Bakery" description="Photos from the Crumb & Craft Bakery in Borough." keywords="bakery, artisan bakery, sourdough, Borough, London">
+
+<style>
+  .cc-hero { padding: 7rem 1rem 3rem; text-align: center; }
+  .cc-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
+  .cc-hero p { margin: 1rem auto 0; max-width: 44rem; color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.6; }
+  .cc-wrap { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem 5rem; }
+  .cc-grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 640px) { .cc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .cc-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  .cc-card { border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; background: var(--card); }
+  .cc-card img { width: 100%; height: 13rem; object-fit: cover; display: block; }
+  .cc-card-body { padding: 1.25rem; }
+  .cc-card-body h3 { font-size: 1.15rem; font-weight: 700; }
+  .cc-price { color: var(--primary); font-weight: 700; }
+  .cc-card-body p { color: var(--muted-foreground); font-size: .95rem; line-height: 1.55; margin-top: .4rem; }
+  .cc-btn { display: inline-block; background: var(--primary); color: var(--primary-foreground); border-radius: .6rem; padding: .7rem 1.4rem; font-weight: 600; cursor: pointer; border: none; font-size: .95rem; text-decoration: none; }
+  .cc-btn:hover { opacity: .9; }
+  .cc-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .cc-filter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.5rem 0 .5rem; }
+  .cc-filter button { border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: .55rem 1.1rem; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .cc-filter button.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  .cc-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  .cc-table td { padding: .8rem .5rem; border-bottom: 1px solid var(--border); }
+  .cc-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .cc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 44rem; margin: 0 auto; }
+  @media (max-width: 640px) { .cc-form { grid-template-columns: 1fr; } }
+  .cc-form label { display: block; font-size: .9rem; font-weight: 600; text-align: left; }
+  .cc-form input, .cc-form select, .cc-form textarea { width: 100%; margin-top: .35rem; border: 1px solid var(--border); border-radius: .6rem; padding: .7rem .8rem; font-size: .95rem; background: var(--background); color: var(--foreground); }
+  .cc-form .full { grid-column: 1 / -1; }
+  .cc-success { display: none; max-width: 44rem; margin: 0 auto; border: 1px solid #86efac; background: #f0fdf4; color: #14532d; border-radius: 1rem; padding: 1.75rem; text-align: center; }
+  .dark .cc-success { background: #052e16; color: #bbf7d0; border-color: #166534; }
+  .cc-success.show { display: block; }
+  .cc-success h3 { font-size: 1.3rem; font-weight: 700; }
+  .cc-success p { margin-top: .5rem; }
+  .cc-article { border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; background: var(--card); }
+  .cc-article h2 { font-size: 1.5rem; font-weight: 700; }
+  .cc-article h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.25rem; }
+  .cc-article p { color: var(--muted-foreground); line-height: 1.65; margin-top: .75rem; }
+  .cc-article img { width: 100%; height: 18rem; object-fit: cover; border-radius: .75rem; margin-top: 1rem; }
+</style>
+<section class="cc-hero"><h1>From the bakery</h1><p>The morning bake, the counter, and the cakes — photographed in our Borough bakery.</p></section>
+<div class="cc-wrap"><div class="cc-grid cc-grid-3"><figure class="cc-card"><img src="/images/bakery/sourdough.jpg" alt="The morning bake, cooling on the racks" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:var(--muted-foreground)">The morning bake, cooling on the racks</figcaption></figure><figure class="cc-card"><img src="/images/bakery/choc-cake.jpg" alt="Dark chocolate cake, ready for a birthday" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:var(--muted-foreground)">Dark chocolate cake, ready for a birthday</figcaption></figure><figure class="cc-card"><img src="/images/bakery/cookies.jpg" alt="Brown butter cookies, baked every hour" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:var(--muted-foreground)">Brown butter cookies, baked every hour</figcaption></figure><figure class="cc-card"><img src="/images/bakery/croissant.jpg" alt="Butter croissants, 27 layers" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:var(--muted-foreground)">Butter croissants, 27 layers</figcaption></figure><figure class="cc-card"><img src="/images/bakery/seeded.jpg" alt="Seeded wholemeal, straight from the deck oven" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:var(--muted-foreground)">Seeded wholemeal, straight from the deck oven</figcaption></figure><figure class="cc-card"><img src="/images/bakery/fruit-tart.jpg" alt="Seasonal fruit tart" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:var(--muted-foreground)">Seasonal fruit tart</figcaption></figure><figure class="cc-card"><img src="/images/bakery/celebration.jpg" alt="Celebration cake with summer berries" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:var(--muted-foreground)">Celebration cake with summer berries</figcaption></figure><figure class="cc-card"><img src="/images/bakery/cinnamon-bun.jpg" alt="Cinnamon buns, Saturday favourite" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:var(--muted-foreground)">Cinnamon buns, Saturday favourite</figcaption></figure></div></div>
+</Layout>

@@ -1,0 +1,47 @@
+---
+import Layout from '@/layouts/Layout.astro'
+---
+<Layout title="Testimonials — Crumb & Craft Bakery" description="What customers say about Crumb & Craft Bakery." keywords="bakery, artisan bakery, sourdough, Borough, London">
+
+<style>
+  .cc-hero { padding: 7rem 1rem 3rem; text-align: center; }
+  .cc-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
+  .cc-hero p { margin: 1rem auto 0; max-width: 44rem; color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.6; }
+  .cc-wrap { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem 5rem; }
+  .cc-grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 640px) { .cc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .cc-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  .cc-card { border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; background: var(--card); }
+  .cc-card img { width: 100%; height: 13rem; object-fit: cover; display: block; }
+  .cc-card-body { padding: 1.25rem; }
+  .cc-card-body h3 { font-size: 1.15rem; font-weight: 700; }
+  .cc-price { color: var(--primary); font-weight: 700; }
+  .cc-card-body p { color: var(--muted-foreground); font-size: .95rem; line-height: 1.55; margin-top: .4rem; }
+  .cc-btn { display: inline-block; background: var(--primary); color: var(--primary-foreground); border-radius: .6rem; padding: .7rem 1.4rem; font-weight: 600; cursor: pointer; border: none; font-size: .95rem; text-decoration: none; }
+  .cc-btn:hover { opacity: .9; }
+  .cc-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .cc-filter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.5rem 0 .5rem; }
+  .cc-filter button { border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: .55rem 1.1rem; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .cc-filter button.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  .cc-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  .cc-table td { padding: .8rem .5rem; border-bottom: 1px solid var(--border); }
+  .cc-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .cc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 44rem; margin: 0 auto; }
+  @media (max-width: 640px) { .cc-form { grid-template-columns: 1fr; } }
+  .cc-form label { display: block; font-size: .9rem; font-weight: 600; text-align: left; }
+  .cc-form input, .cc-form select, .cc-form textarea { width: 100%; margin-top: .35rem; border: 1px solid var(--border); border-radius: .6rem; padding: .7rem .8rem; font-size: .95rem; background: var(--background); color: var(--foreground); }
+  .cc-form .full { grid-column: 1 / -1; }
+  .cc-success { display: none; max-width: 44rem; margin: 0 auto; border: 1px solid #86efac; background: #f0fdf4; color: #14532d; border-radius: 1rem; padding: 1.75rem; text-align: center; }
+  .dark .cc-success { background: #052e16; color: #bbf7d0; border-color: #166534; }
+  .cc-success.show { display: block; }
+  .cc-success h3 { font-size: 1.3rem; font-weight: 700; }
+  .cc-success p { margin-top: .5rem; }
+  .cc-article { border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; background: var(--card); }
+  .cc-article h2 { font-size: 1.5rem; font-weight: 700; }
+  .cc-article h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.25rem; }
+  .cc-article p { color: var(--muted-foreground); line-height: 1.65; margin-top: .75rem; }
+  .cc-article img { width: 100%; height: 18rem; object-fit: cover; border-radius: .75rem; margin-top: 1rem; }
+</style>
+<section class="cc-hero"><h1>What our customers say</h1><p>Time Out London 'Best Bakery' 2025 · The Good Food Guide, Bakery of the Year finalist 2024 · 4.9★ from 2,100+ Google reviews · Featured in The Guardian's '50 best bakeries in Britain'</p></section>
+<div class="cc-wrap"><div class="cc-grid"><article class="cc-card"><div class="cc-card-body"><p style="color:#f59e0b">★★★★★</p><p style="font-style:italic">“The Borough sourdough ruined supermarket bread for me forever. I plan my Saturday around getting here before it sells out — usually by 10am.”</p><p style="margin-top:.75rem"><strong>Rachel Donovan</strong> · Regular since 2019 · Google review, March 2026</p></div></article><article class="cc-card"><div class="cc-card-body"><p style="color:#f59e0b">★★★★★</p><p style="font-style:italic">“They made our wedding cake — three tiers, lemon and elderflower — and guests are still talking about it a year later. The tasting alone was worth the visit.”</p><p style="margin-top:.75rem"><strong>Amara & Ben Whitfield</strong> · Wedding cake clients, June 2025</p></div></article><article class="cc-card"><div class="cc-card-body"><p style="color:#f59e0b">★★★★★</p><p style="font-style:italic">“As a chef I am picky about croissants. These are the real thing: 27 layers, proper French butter, and they shatter exactly as they should.”</p><p style="margin-top:.75rem"><strong>Chef Olivier Marchand</strong> · Head Chef, Le Petit Zinc · Review, January 2026</p></div></article><article class="cc-card"><div class="cc-card-body"><p style="color:#f59e0b">★★★★★</p><p style="font-style:italic">“Ordered the Bakery Box for my team every Friday for a year. It arrives warm, the pastries are different each week, and morale is measurably higher.”</p><p style="margin-top:.75rem"><strong>Karen Doyle</strong> · Office Manager, Borough Works · Review, February 2026</p></div></article><article class="cc-card"><div class="cc-card-body"><p style="color:#f59e0b">★★★★★</p><p style="font-style:italic">“My daughter is coeliac and they made her a gluten-free birthday cake that the whole party ate without noticing. She cried. I cried. Wonderful people.”</p><p style="margin-top:.75rem"><strong>Nadia Hussain</strong> · Celebration cake client · Review, November 2025</p></div></article><article class="cc-card"><div class="cc-card-body"><p style="color:#f59e0b">★★★★★</p><p style="font-style:italic">“Best cinnamon bun in London, and I have done the research. Get there early on Saturdays — the queue moves fast and it's worth it.”</p><p style="margin-top:.75rem"><strong>Tom Ellery</strong> · Food blogger, The Morning Crumb · Review, April 2026</p></div></article></div><p style="text-align:center;margin-top:2.5rem"><a href="/menu" class="cc-btn">See today's menu</a></p></div>
+</Layout>

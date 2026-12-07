@@ -1,0 +1,48 @@
+---
+import Layout from '@/layouts/Layout.astro'
+---
+<Layout title="Blog — Crumb & Craft Bakery" description="Baking guides from the Crumb & Craft team." keywords="bakery, artisan bakery, sourdough, Borough, London">
+
+<style>
+  .cc-hero { padding: 7rem 1rem 3rem; text-align: center; }
+  .cc-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
+  .cc-hero p { margin: 1rem auto 0; max-width: 44rem; color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.6; }
+  .cc-wrap { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem 5rem; }
+  .cc-grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 640px) { .cc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .cc-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  .cc-card { border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; background: var(--card); }
+  .cc-card img { width: 100%; height: 13rem; object-fit: cover; display: block; }
+  .cc-card-body { padding: 1.25rem; }
+  .cc-card-body h3 { font-size: 1.15rem; font-weight: 700; }
+  .cc-price { color: var(--primary); font-weight: 700; }
+  .cc-card-body p { color: var(--muted-foreground); font-size: .95rem; line-height: 1.55; margin-top: .4rem; }
+  .cc-btn { display: inline-block; background: var(--primary); color: var(--primary-foreground); border-radius: .6rem; padding: .7rem 1.4rem; font-weight: 600; cursor: pointer; border: none; font-size: .95rem; text-decoration: none; }
+  .cc-btn:hover { opacity: .9; }
+  .cc-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .cc-filter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.5rem 0 .5rem; }
+  .cc-filter button { border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: .55rem 1.1rem; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .cc-filter button.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  .cc-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  .cc-table td { padding: .8rem .5rem; border-bottom: 1px solid var(--border); }
+  .cc-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .cc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 44rem; margin: 0 auto; }
+  @media (max-width: 640px) { .cc-form { grid-template-columns: 1fr; } }
+  .cc-form label { display: block; font-size: .9rem; font-weight: 600; text-align: left; }
+  .cc-form input, .cc-form select, .cc-form textarea { width: 100%; margin-top: .35rem; border: 1px solid var(--border); border-radius: .6rem; padding: .7rem .8rem; font-size: .95rem; background: var(--background); color: var(--foreground); }
+  .cc-form .full { grid-column: 1 / -1; }
+  .cc-success { display: none; max-width: 44rem; margin: 0 auto; border: 1px solid #86efac; background: #f0fdf4; color: #14532d; border-radius: 1rem; padding: 1.75rem; text-align: center; }
+  .dark .cc-success { background: #052e16; color: #bbf7d0; border-color: #166534; }
+  .cc-success.show { display: block; }
+  .cc-success h3 { font-size: 1.3rem; font-weight: 700; }
+  .cc-success p { margin-top: .5rem; }
+  .cc-article { border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; background: var(--card); }
+  .cc-article h2 { font-size: 1.5rem; font-weight: 700; }
+  .cc-article h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.25rem; }
+  .cc-article p { color: var(--muted-foreground); line-height: 1.65; margin-top: .75rem; }
+  .cc-article img { width: 100%; height: 18rem; object-fit: cover; border-radius: .75rem; margin-top: 1rem; }
+</style>
+<section class="cc-hero"><h1>From the bakery blog</h1><p>Flour, water, patience — and everything we've learned in nine years of baking at dawn.</p></section>
+<div class="cc-wrap" style="max-width:56rem"><article class="cc-article"><p style="color:var(--primary);font-weight:700;font-size:.9rem">Baking · By Maya Okonkwo</p><h2 style="margin-top:.5rem">Your first sourdough starter: a 7-day guide that actually works</h2><p><em>Mabel, our nine-year-old starter, began exactly like this. Flour, water, patience — and the three mistakes that kill most starters.</em></p><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80" alt="Your first sourdough starter: a 7-day guide that actually works" loading="lazy" /><p>Every great loaf starts with a starter, and every starter starts with flour, water and patience. Here's the method we teach in our Saturday classes.</p><h3>Days 1–3: the boring bit</h3><p>Mix 50g strong white flour with 50g water in a jar. Leave it on the counter. Feed it the same every day. It will smell odd — like yoghurt, then like nail polish remover. That is normal; it's the yeasts and bacteria sorting themselves out.</p><h3>Days 4–5: signs of life</h3><p>Bubbles, a rise after feeding, a pleasantly sour smell. Switch to feeding twice a day if your kitchen is warm. If nothing happens by day 5, your flour may be too refined — try half wholemeal.</p><h3>Day 7: bake with it</h3><p>If your starter doubles within 4–6 hours of feeding, it's ready. Your first loaf won't be perfect — ours wasn't either — but it will be yours. Keep feeding it daily (or weekly in the fridge) and it will only get better. Ours is nine years old and still going strong.</p></article><article class="cc-article"><p style="color:var(--primary);font-weight:700;font-size:.9rem">Pastry · By Jonas Lindqvist</p><h2 style="margin-top:.5rem">Why a proper croissant takes three days</h2><p><em>Lamination, butter temperature, and why the croissant you ate in Paris can't be rushed — a pastry chef explains.</em></p><img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=1200&q=80" alt="Why a proper croissant takes three days" loading="lazy" /><p>People ask why our croissants cost £3.80 when the supermarket sells them for 60p. The answer is time — three days of it — and butter.</p><h3>Day one: the dough</h3><p>A lean dough of flour, milk, yeast and a little sugar, mixed and rested overnight. The rest matters: it relaxes the gluten so the dough rolls without fighting back.</p><h3>Day two: lamination</h3><p>Butter is beaten into a sheet, wrapped in the dough, and rolled and folded three times, with an hour's rest in the fridge between each turn. Twenty-seven layers of dough and butter. If the butter gets too warm it melts into the dough and you get bread, not pastry.</p><h3>Day three: shaping and baking</h3><p>The dough is rolled, cut, shaped and proved for two hours, then baked at high heat. A good croissant shatters when you bite it and leaves a honeycomb inside. If yours doesn't, the butter was too warm — try again tomorrow. We did, for two years, before we were happy.</p></article><article class="cc-article"><p style="color:var(--primary);font-weight:700;font-size:.9rem">Baking · By Ella Marsh</p><h2 style="margin-top:.5rem">How to store bread (and why the fridge is the enemy)</h2><p><em>The science of staling, the freezer trick, and what to do with day-old sourdough besides breadcrumbs.</em></p><img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=1200&q=80" alt="How to store bread (and why the fridge is the enemy)" loading="lazy" /><p>Bread goes stale in the fridge faster than on the counter. It sounds backwards, but it's chemistry: starch retrogrades fastest at fridge temperature.</p><h3>The right way</h3><p>Keep sourdough cut-side down on a board, or in a paper bag inside a bread bin. It will keep four to five days. Enriched breads — brioche, buns — keep better wrapped, as the fat slows staling.</p><h3>The freezer is your friend</h3><p>Slice the loaf on day one and freeze it. Toast straight from frozen and it tastes almost fresh-baked. This is what we do at home, every week.</p><h3>Day-old bread is an ingredient</h3><p>Panzanella, ribollita, French toast, croutons, breadcrumbs for meatballs — some of the best dishes in the world were invented to use up stale bread. Our Saturday classes end with a panzanella made from the morning's leftover loaves, and it's always the best thing we eat all week.</p></article><article class="cc-article"><p style="color:var(--primary);font-weight:700;font-size:.9rem">Baking · By Ella Marsh</p><h2 style="margin-top:.5rem">Stone-milled flour: why we mill our own</h2><p><em>We mill organic wheat and rye in-house every week. It is slower, messier and more expensive than buying flour — and it is the single biggest reason our bread tastes the way it does.</em></p><img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=1200&q=80" alt="Fresh bread made with stone-milled flour" loading="lazy" /><h3>What stone-milling actually does</h3><p>Industrial roller mills strip the wheat germ and bran away, then bleach what's left. A stone mill crushes the whole grain gently, keeping the oils, the flavour and the nutrients. Freshly milled flour also ferments better — the wild yeasts in our starter love it — which is why our loaves have a deeper, nuttier flavour than bread made with bagged flour.</p><h3>Does it matter for health?</h3><p>Whole-grain, stone-milled flour keeps the fibre and B vitamins that roller milling removes, and the long ferment breaks down much of the gluten and phytic acid, making the bread easier to digest. It won't turn bread into a health food — but it makes a real loaf out of what is otherwise a fairly empty one.</p></article>
+</div>
+</Layout>
